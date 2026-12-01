@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Universe for Nithii 🪐</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  font-family: Georgia, serif;
+  background: linear-gradient(135deg, #f8cce5, #e8cafa, #d9c8f5);
+  color: #765b83;
+}
+
+.card {
+  width: 100%;
+  max-width: 480px;
+  padding: 45px 30px;
+  text-align: center;
+  border-radius: 30px;
+  background: rgba(255,244,252,.8);
+  border: 1px solid white;
+  box-shadow: 0 15px 45px #b99acb55;
+}
+
+.stars {
+  font-size: 25px;
+  color: #b38acb;
+}
+
+.planet {
+  font-size: 55px;
+  margin: 15px;
+}
+
+.small {
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: #bd86b0;
+}
+
+h1 {
+  font-size: 40px;
+  color: #a36fae;
+}
+
+.intro {
+  line-height: 1.8;
+}
+
+h3 {
+  color: #a276ae;
+  font-size: 17px;
+}
+
+.hint {
+  font-size: 13px;
+  color: #b58bab;
+}
+
+input {
+  width: 100%;
+  padding: 15px;
+  border: 1px solid #dfb9e8;
+  border-radius: 14px;
+  background: #fff8fd;
+  text-align: center;
+  font-size: 15px;
+}
+
+button {
+  width: 100%;
+  padding: 15px;
+  margin-top: 18px;
+  border: none;
+  border-radius: 14px;
+  background: linear-gradient(100deg, #d69bce, #a990d9);
+  color: white;
+  font-weight: bold;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+#error {
+  color: #c36c9a;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <div class="stars">✦ ⋆｡°✩ ✧</div>
+  <div class="planet">🪐</div>
+
+  <p class="small">A LITTLE UNIVERSE MADE FOR YOU</p>
+
+  <h1>Hey Nithii!! 🩵</h1>
+
+  <p class="intro">
+    Before entering this little universe,
+    answer one question...
+  </p>
+
+  <h3>When did we randomly start speaking?</h3>
+
+  <p class="hint">Hint: The most unexpected beginning ♡</p>
+
+  <input id="password" placeholder="Enter the special date">
+
+  <button onclick="unlock()">Enter my universe ♡</button>
+
+  <p id="error"></p>
+</div>
+
+<script>
+function unlock() {
+  const password = document.getElementById("password")
+    .value.toLowerCase().replace(/\s/g, "");
+
+  if (password === "9may") {
+    alert("Welcome to your little universe, Nithii! 🩵");
+  } else {
+    document.getElementById("error").textContent =
+      "Ayyoo, wrong answer! Try again 🥹";
+  }
+}
+</script>
+
+</body>
+</html>
