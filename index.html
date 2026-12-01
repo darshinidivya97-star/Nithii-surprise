@@ -358,6 +358,487 @@ function unlock() {
 </body>
 </html>
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Universe Called Nithii 🪐</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  font-family: 'DM Sans', sans-serif;
+  color: #51445f;
+  background: linear-gradient(135deg, #ffe4ef, #eee2ff, #fceafa);
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "✦   ⋆   ✧       ✦       ⋆    ✧";
+  position: fixed;
+  top: 8%;
+  left: 5%;
+  color: #fff;
+  font-size: 25px;
+  opacity: .7;
+  pointer-events: none;
+}
+
+.page {
+  display: none;
+  min-height: 100vh;
+  padding: 45px 20px;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  animation: appear .7s ease;
+}
+
+.page.active {
+  display: flex;
+}
+
+.content {
+  width: 100%;
+  max-width: 650px;
+  margin: auto;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.eyebrow {
+  color: #a17caf;
+  letter-spacing: 3px;
+  font-size: 11px;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+
+h1, h2 {
+  font-family: 'Playfair Display', serif;
+  color: #795d8c;
+}
+
+h1 {
+  font-size: clamp(38px, 8vw, 60px);
+  margin-bottom: 18px;
+}
+
+h2 {
+  font-size: clamp(30px, 6vw, 43px);
+  margin-bottom: 18px;
+}
+
+p {
+  line-height: 1.9;
+  font-size: 15px;
+}
+
+.subtitle {
+  max-width: 470px;
+  margin: 0 auto 25px;
+  color: #786b83;
+}
+
+.card {
+  background: rgba(255,255,255,.68);
+  border: 1px solid rgba(255,255,255,.9);
+  border-radius: 25px;
+  padding: 28px;
+  box-shadow: 0 12px 35px rgba(133, 104, 155, .12);
+  margin: 22px auto;
+  text-align: left;
+}
+
+input {
+  width: min(100%, 330px);
+  padding: 15px 18px;
+  border: 1px solid #dfc9eb;
+  border-radius: 15px;
+  outline: none;
+  background: rgba(255,255,255,.8);
+  font-size: 15px;
+  text-align: center;
+  color: #665477;
+}
+
+button {
+  border: none;
+  border-radius: 30px;
+  padding: 13px 25px;
+  margin: 10px 5px;
+  background: #b99bd1;
+  color: white;
+  font-family: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  transition: .25s;
+}
+
+button:hover {
+  background: #9876b6;
+  transform: translateY(-2px);
+}
+
+.secondary {
+  background: #e9c9dc;
+  color: #725773;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 13px;
+  margin: 25px 0;
+}
+
+.small-card {
+  background: rgba(255,255,255,.7);
+  border: 1px solid white;
+  border-radius: 19px;
+  padding: 20px 12px;
+  cursor: pointer;
+  transition: .25s;
+  color: #765e83;
+}
+
+.small-card:hover {
+  transform: translateY(-4px);
+  background: white;
+}
+
+.small-card strong {
+  display: block;
+  font-size: 16px;
+  margin-bottom: 7px;
+}
+
+.small-card span {
+  font-size: 12px;
+  color: #a18aa9;
+}
+
+.reveal {
+  display: none;
+  background: rgba(255,255,255,.75);
+  border-radius: 18px;
+  padding: 20px;
+  margin-top: 15px;
+  line-height: 1.8;
+  animation: appear .4s ease;
+}
+
+.letter {
+  text-align: left;
+  white-space: pre-line;
+  line-height: 2;
+}
+
+.planet {
+  font-size: 75px;
+  margin: 15px;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  50% { transform: translateY(-10px) rotate(5deg); }
+}
+
+.footer {
+  margin-top: 30px;
+  color: #a18ba9;
+  font-size: 12px;
+}
+
+#error {
+  color: #b16b91;
+  margin-top: 12px;
+  font-size: 13px;
+}
+
+@media(max-width: 450px) {
+  .grid { grid-template-columns: 1fr 1fr; }
+  .card { padding: 22px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<section class="page active" id="page1">
+  <div class="content">
+    <div class="eyebrow">a little surprise for someone special</div>
+    <h1>Hey Nithii!! 🩵</h1>
+    <p class="subtitle">
+      When did we randomly start speaking?
+      <br>Here's a tiny hint: it's a special date. 🌙
+    </p>
+
+    <div class="card">
+      <p style="text-align:center;margin-bottom:18px">
+        Enter the date to unlock your little universe.
+      </p>
+      <input id="password" placeholder="Your special date..." />
+      <br>
+      <button onclick="unlock()">Unlock my surprise ✨</button>
+      <div id="error"></div>
+    </div>
+    <div class="footer">made with a little love and lots of memories 🪐</div>
+  </div>
+</section>
+
+<!-- PAGE 2 -->
+<section class="page" id="page2">
+  <div class="content">
+    <div class="eyebrow">chapter 01 · the copycat collection</div>
+    <h2>My words, your words 😂</h2>
+    <p class="subtitle">
+      You use MY words so much that sometimes I feel like
+      I'm talking to my own copy.
+    </p>
+
+    <div class="grid">
+      <div class="small-card" onclick="reveal('slang1')">
+        <strong>Adinguuu</strong><span>the classic one</span>
+      </div>
+      <div class="small-card" onclick="reveal('slang2')">
+        <strong>Ayyo pa</strong><span>officially yours now</span>
+      </div>
+      <div class="small-card" onclick="reveal('slang3')">
+        <strong>Eruma</strong><span>cannot forget this 😂</span>
+      </div>
+      <div class="small-card" onclick="reveal('slang4')">
+        <strong>Certified copycat</strong><span>award unlocked</span>
+      </div>
+    </div>
+
+    <div class="reveal" id="slang1">Adinguuu!! At this point, this word belongs to both of us. 😂</div>
+    <div class="reveal" id="slang2">Ayyo paaa! How did my words become your words? 😭</div>
+    <div class="reveal" id="slang3">ERUMAAA! This one needs no explanation. 😂</div>
+    <div class="reveal" id="slang4">My words have officially become your words. What have you done daaa? 🤌</div>
+
+    <button onclick="next(3)">Next little memory →</button>
+  </div>
+</section>
+
+<!-- PAGE 3 -->
+<section class="page" id="page3">
+  <div class="content">
+    <div class="eyebrow">chapter 02 · a little appreciation</div>
+    <h2>A small letter for you 🩷</h2>
+
+    <div class="card letter">
+Nithiii!! 🥹
+
+Unakku theriyuma, sometimes I don't even have to explain everything to you. Somehow, you just understand me.
+
+Enna mood la irundhaalum, you somehow get me pa, eruma! 😂
+
+I can be myself without thinking twice. Thank you for listening to my random stories, tolerating my nonsense and understanding even the things I don't know how to explain.
+
+Romba rare ah kedaikkura person nee da.
+
+I'm genuinely lucky that 9 May happened. 🪐🩷
+    </div>
+
+    <button onclick="next(4)">There's more →</button>
+  </div>
+</section>
+
+<!-- PAGE 4 -->
+<section class="page" id="page4">
+  <div class="content">
+    <div class="eyebrow">chapter 03 · my little universe</div>
+    <div class="planet">🪐</div>
+    <h2>You're my Saturn, Nithii.</h2>
+
+    <div class="card letter">
+You have stood by me when I needed someone.
+
+You're my Saturn in this little universe — a reminder that even in a huge universe, some connections feel constant and special.
+
+Thank you for being there, for understanding me, and for being YOU.
+
+Some people become a special part of our lives without even realising it.
+
+You're one of those people. 🩷
+    </div>
+
+    <button onclick="next(5)">Next chapter ✨</button>
+  </div>
+</section>
+
+<!-- PAGE 5 -->
+<section class="page" id="page5">
+  <div class="content">
+    <div class="eyebrow">chapter 04 · the official awards</div>
+    <h2>Nithii's awards 🏆</h2>
+    <p class="subtitle">Tap each award to reveal your certificate.</p>
+
+    <div class="grid">
+      <div class="small-card" onclick="reveal('award1')">
+        <strong>🩷 Unpaid Therapist</strong><span>tap to reveal</span>
+      </div>
+      <div class="small-card" onclick="reveal('award2')">
+        <strong>✨ Inspiration</strong><span>tap to reveal</span>
+      </div>
+      <div class="small-card" onclick="reveal('award3')">
+        <strong>🤝 Partner in Crime</strong><span>tap to reveal</span>
+      </div>
+      <div class="small-card" onclick="reveal('award4')">
+        <strong>😂 Certified Copycat</strong><span>tap to reveal</span>
+      </div>
+    </div>
+
+    <div class="reveal" id="award1">Awarded for listening to all my random stories and giving advice even when I didn't ask. 😂</div>
+    <div class="reveal" id="award2">For being someone who makes ordinary days feel a little better. Keep being you!</div>
+    <div class="reveal" id="award3">For being part of all the random conversations, silly moments and memories.</div>
+    <div class="reveal" id="award4">For successfully stealing my slang collection. No refunds. 😭</div>
+
+    <button onclick="next(6)">One more thing →</button>
+  </div>
+</section>
+
+<!-- PAGE 6 -->
+<section class="page" id="page6">
+  <div class="content">
+    <div class="eyebrow">chapter 05 · open when...</div>
+    <h2>For different kinds of days 💌</h2>
+    <p class="subtitle">Whenever you need a little reminder, open one.</p>
+
+    <div class="grid">
+      <div class="small-card" onclick="reveal('sad')">
+        <strong>🌧️ When you're sad</strong><span>open this</span>
+      </div>
+      <div class="small-card" onclick="reveal('happy')">
+        <strong>☀️ When you're happy</strong><span>open this</span>
+      </div>
+      <div class="small-card" onclick="reveal('stress')">
+        <strong>☁️ When you're stressed</strong><span>open this</span>
+      </div>
+      <div class="small-card" onclick="reveal('miss')">
+        <strong>🪐 When you miss me</strong><span>open this</span>
+      </div>
+    </div>
+
+    <div class="reveal" id="sad">
+      Hey Nithii, whatever you're going through, remember you're not alone. I'm always here for you. You can talk to me, rant to me, or simply be quiet. I'll be there. 🫂
+    </div>
+    <div class="reveal" id="happy">
+      I hope you enjoy every little reason to smile. You deserve all the happiness, so keep smiling and keep making memories! 🩷
+    </div>
+    <div class="reveal" id="stress">
+      Take a breath pa. One thing at a time. You don't have to figure everything out at once. I'm always rooting for you. ✨
+    </div>
+    <div class="reveal" id="miss">
+      Adinguuu 😂 I'm just one message away. Remember our random conversations and smile. Don't act like you don't miss me! 🤌
+    </div>
+
+    <button onclick="next(7)">Your final surprise →</button>
+  </div>
+</section>
+
+<!-- PAGE 7 -->
+<section class="page" id="page7">
+  <div class="content">
+    <div class="eyebrow">the last chapter · but not the last memory</div>
+    <div class="planet">🌙🪐</div>
+    <h2>A little universe called Nithii</h2>
+
+    <div class="card letter" id="finalLetter"></div>
+
+    <button id="replay" onclick="typeLetter()" style="display:none">
+      Read it again 🩷
+    </button>
+    <div class="footer">9 May · a little date, a special beginning.</div>
+  </div>
+</section>
+
+<script>
+function next(number) {
+  document.querySelectorAll('.page').forEach(page => {
+    page.classList.remove('active');
+  });
+  document.getElementById('page' + number).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  if (number === 7) {
+    typeLetter();
+  }
+}
+
+function unlock() {
+  const value = document.getElementById('password').value
+    .toLowerCase().replace(/\s/g, '');
+
+  if (value === '9may') {
+    next(2);
+  } else {
+    document.getElementById('error').textContent =
+      "Ayy wrong date! Try again pa 😂";
+  }
+}
+
+function reveal(id) {
+  const box = document.getElementById(id);
+  box.style.display = box.style.display === 'block' ? 'none' : 'block';
+}
+
+const finalMessage = `Nithii,
+
+Who knew that one random conversation on 9 May would turn into something this special?
+
+Thank you for being one of the people who understands me, stands by me and makes even ordinary conversations memorable.
+
+From copying my words to becoming my unpaid therapist, you've earned your own little place in my universe.
+
+I hope you never forget how valued you are. No matter how busy life gets, I hope we always keep this bond alive.
+
+You're my Saturn in this little universe. 🪐
+
+Thank you for being YOU.
+
+With lots of appreciation,
+Your favourite original slang creator 😂🩵`;
+
+let typingTimer;
+
+function typeLetter() {
+  clearInterval(typingTimer);
+  const box = document.getElementById('finalLetter');
+  const replay = document.getElementById('replay');
+  box.textContent = '';
+  replay.style.display = 'none';
+
+  let i = 0;
+  typingTimer = setInterval(() => {
+    box.textContent += finalMessage.charAt(i);
+    i++;
+
+    if (i >= finalMessage.length) {
+      clearInterval(typingTimer);
+      replay.style.display = 'inline-block';
+    }
+  }, 32);
+}
+</script>
+
+</body>
+</html>
+
 </script>
 
 </body>
