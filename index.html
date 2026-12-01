@@ -137,6 +137,227 @@ function unlock() {
       "Ayyoo, wrong answer! Try again 🥹";
   }
 }
+  
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Universe for Nithii 🪐</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Georgia, serif;
+  color: #765b83;
+  background: linear-gradient(135deg, #f7c9e5, #e7cafa, #c9dafa);
+}
+
+.card {
+  width: 100%;
+  max-width: 480px;
+  padding: 40px 28px;
+  text-align: center;
+  border-radius: 28px;
+  background: rgba(255, 239, 250, 0.88);
+  border: 1px solid white;
+  box-shadow: 0 15px 45px #9c79b855;
+}
+
+.page {
+  display: none;
+}
+
+.page.active {
+  display: block;
+}
+
+.stars {
+  font-size: 25px;
+  color: #a98acb;
+}
+
+.planet {
+  font-size: 55px;
+  margin: 15px;
+}
+
+.small {
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: #bd86b0;
+}
+
+h1 {
+  font-size: 36px;
+  color: #a36fae;
+}
+
+h3 {
+  color: #986da9;
+  font-size: 17px;
+}
+
+p {
+  line-height: 1.8;
+}
+
+.hint {
+  font-size: 13px;
+  color: #b58bab;
+}
+
+input {
+  width: 100%;
+  padding: 15px;
+  border: 1px solid #dfb9e8;
+  border-radius: 14px;
+  background: #fff8fd;
+  text-align: center;
+  font-size: 15px;
+}
+
+button {
+  width: 100%;
+  padding: 15px;
+  margin-top: 18px;
+  border: none;
+  border-radius: 14px;
+  background: linear-gradient(100deg, #d69bce, #a990d9);
+  color: white;
+  font-weight: bold;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+#error {
+  color: #c36c9a;
+}
+
+.slang {
+  background: #f5e4f7;
+  border: 1px solid #e8d2ef;
+  border-radius: 15px;
+  padding: 13px;
+  margin: 12px 0;
+  color: #946eaa;
+  font-size: 17px;
+}
+
+.message {
+  background: #eee5fa;
+  padding: 18px;
+  border-radius: 18px;
+  line-height: 1.9;
+  margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+  <!-- PAGE 1: WELCOME -->
+  <section class="page active" id="page1">
+
+    <div class="stars">✦ ⋆｡°✩ ✧</div>
+    <div class="planet">🪐</div>
+
+    <p class="small">A LITTLE UNIVERSE MADE FOR YOU</p>
+
+    <h1>Hey Nithii!! 🩵</h1>
+
+    <p>
+      Before entering this little universe,
+      answer one question...
+    </p>
+
+    <h3>When did we randomly start speaking?</h3>
+
+    <p class="hint">Hint: The most unexpected beginning ♡</p>
+
+    <input id="password" placeholder="Enter the special date">
+
+    <button onclick="unlock()">Enter my universe ♡</button>
+
+    <p id="error"></p>
+
+  </section>
+
+
+  <!-- PAGE 2: MY WORDS, YOUR WORDS -->
+  <section class="page" id="page2">
+
+    <div class="stars">✦ ⋆｡°✩ ✧</div>
+
+    <p class="small">THE OFFICIAL COPYCAT COLLECTION</p>
+
+    <h1>My words, your words 😂</h1>
+
+    <p>
+      Nithiii, how did you manage to collect
+      my entire vocabulary? 😭
+    </p>
+
+    <div class="slang">Adinguuu 😭</div>
+
+    <div class="slang">Ayyo paaa 😂</div>
+
+    <div class="slang">My words, your mouth 🤌</div>
+
+    <div class="message">
+      First, you started using my words...
+
+      Then you started using my expressions...
+
+      And now sometimes I hear you speaking
+      and think, wait a minute, that's MY dialogue! 😭
+
+      Officially declaring that my vocabulary
+      has a second owner now.
+
+      Enna pa idhu? 😂🩷
+    </div>
+
+    <h3>🏆 Certified Copycat Award goes to YOU!</h3>
+
+    <button onclick="alert('Our story continues... 🩵')">
+      Continue to our story →
+    </button>
+
+  </section>
+
+</div>
+
+<script>
+function unlock() {
+  const password = document.getElementById("password")
+    .value.toLowerCase().replace(/\s/g, "");
+
+  if (password === "9may") {
+    document.getElementById("page1").classList.remove("active");
+    document.getElementById("page2").classList.add("active");
+  } else {
+    document.getElementById("error").textContent =
+      "Ayyoo, wrong answer! Try again pa 🥹";
+  }
+}
+</script>
+
+</body>
+</html>
+
 </script>
 
 </body>
